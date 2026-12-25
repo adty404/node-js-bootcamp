@@ -49,32 +49,29 @@ const userSchema = new mongoose.Schema({
 });
 
 // middleware for hashing password if it is modified
-userSchema.pre('save', async function (next) {
+userSchema.pre('save', async function () {
     // Only run this function if password was actually modified
-    if (!this.isModified('password')) return next();
+    if (!this.isModified('password')) return;
 
     // Hash the password with cost of 12 (more is more secure but slower)
     this.password = await bcrypt.hashSync(this.password, 12);
 
     // Delete passwordConfirm field (not needed in DB)
     this.passwordConfirm = undefined;
-    next();
 });
 
 // middleware for updating passwordChangedAt field if password is modified/changed (example on authController.resetPassword and authController.updatePassword)
-userSchema.pre('save', function (next) {
-    if (!this.isModified('password') || this.isNew) return next();
+userSchema.pre('save', function () {
+    if (!this.isModified('password') || this.isNew) return;
 
     // Subtract 1 second from the passwordChangedAt field to avoid issues with token expiration time
     this.passwordChangedAt = Date.now() - 1000;
-    next();
 });
 
 // query middleware
-userSchema.pre(/^find/, function (next) {
+userSchema.pre(/^find/, function () {
     // this points to the current query
     this.find({ active: { $ne: false } });
-    next();
 });
 
 userSchema.methods.correctPassword = async function (

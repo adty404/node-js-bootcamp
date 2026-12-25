@@ -9,6 +9,6 @@
   "author": "Aditya Prasetyo",
   "license": "ISC",
   "dependencies": {
-    "superagent": "^8.0.2"
+    "superagent": "^10.2.3"
   }
 }
