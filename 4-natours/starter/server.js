@@ -26,13 +26,8 @@ const DB = process.env.DATABASE.replace(
 );
 
 mongoose
-    // .connect(process.env.DATABASE_LOCAL, {
-    .connect(DB, {
-        useNewUrlParser: true,
-        useCreateIndex: true,
-        useFindAndModify: false,
-        useUnifiedTopology: true, // additional cause of error (node:16944) [MONGODB DRIVER] Warning: Current Server Discovery and Monitoring engine is deprecated
-    })
+    // .connect(process.env.DATABASE_LOCAL)
+    .connect(DB)
     .then(() => console.log('DB connection successful!'));
 
 const app = require('./app');
